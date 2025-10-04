@@ -1,7 +1,12 @@
-from homework import find_number
+from homework import *
 import pytest
 
-def test_find_number(list_number):
-    list_a = [-465, -39, 0, 5, 19, 25, 54, 65, 74, 895]
-    list_b = [-584, -465, -396, -54, 0, 10, 19, 53, 895, 3242]
-    assert list_number [-465, 0, 19, 895]
+def test_find_number():
+    assert find_number([1, 2, 3, 4, 5], [2, 6, 4, 7]) == [2, 4]
+    assert find_number([-5, 10, 16, -564], [-5, -564]) == [-5, -564]
+    assert find_number([],  []) == []
+
+def test_find_vowels_words():
+    assert find_vowels_words('Сложнее всего начать действовать, все остальное зависит только от упорства') == ['остальное', 'от', 'упорства']
+    assert find_vowels_words('Игра закончилась победой нашей команды') == ['Игра']
+    assert find_vowels_words('') == []
